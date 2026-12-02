@@ -1,0 +1,6 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Stencil render keys (key:\"<hash>\") in the built SecureCall client component, which are not secrets"
+paths = ['''force-app/main/default/staticresources/SecureCallEmbed/dist/''']

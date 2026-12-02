@@ -70,7 +70,6 @@ describe('c-secure-call-embed', () => {
     beforeEach(() => {
         mockClientAPI = {
             debug: false,
-            version: '9.8.7',
             addEventListener: jest.fn(),
             removeEventListener: jest.fn(),
             authenticate: jest.fn().mockResolvedValue(true),
@@ -121,34 +120,25 @@ describe('c-secure-call-embed', () => {
             expect(el.shadowRoot.querySelector('iframe')).not.toBeNull();
         });
 
-        it('version info is rendered in all modes', () => {
-            // telephony uses .version-info-telephony; client/both also render .version-info
+        it('shows the status label in telephony and both modes only', () => {
             const telephonyEl = createWidget({ mode: 'telephony' });
             document.body.appendChild(telephonyEl);
-            expect(telephonyEl.shadowRoot.querySelector('.version-info-telephony')).not.toBeNull();
+            expect(telephonyEl.shadowRoot.querySelector('.state-info')).not.toBeNull();
             document.body.removeChild(telephonyEl);
 
             const clientEl = createWidget({ mode: 'client' });
             document.body.appendChild(clientEl);
-            expect(clientEl.shadowRoot.querySelector('.version-info')).not.toBeNull();
+            expect(clientEl.shadowRoot.querySelector('.state-info')).toBeNull();
             document.body.removeChild(clientEl);
 
             const bothEl = createWidget({ mode: 'both' });
             document.body.appendChild(bothEl);
-            expect(bothEl.shadowRoot.querySelector('.version-info-telephony')).not.toBeNull();
-            expect(bothEl.shadowRoot.querySelector('.version-info')).not.toBeNull();
+            expect(bothEl.shadowRoot.querySelector('.state-info')).not.toBeNull();
             document.body.removeChild(bothEl);
         });
 
-        it('telephony version label shows the version reported by the library once it has loaded', async () => {
-            const el = await createConnectedWidget({ mode: 'telephony' });
-
-            const text = el.shadowRoot.querySelector('.version-info-telephony').textContent;
-            expect(text).toContain('9.8.7');
-        });
-
-        it('client version label updates once the iframe reports its version', async () => {
-            const el = await createConnectedWidget({ mode: 'client' });
+        it('does not display library versions, even when the iframe reports one', async () => {
+            const el = await createConnectedWidget({ mode: 'both' });
             const iframe = el.shadowRoot.querySelector('iframe');
             mockIframePostMessage(iframe);
 
@@ -161,8 +151,8 @@ describe('c-secure-call-embed', () => {
             );
             await Promise.resolve();
 
-            const text = el.shadowRoot.querySelector('.version-info').textContent;
-            expect(text).toContain('1.2.0');
+            expect(el.shadowRoot.textContent).not.toContain('1.2.0');
+            expect(el.shadowRoot.textContent).not.toMatch(/Telephony library|Payment UI/);
         });
 
         it('iframe src points to the securecall static resource index', () => {
@@ -680,22 +670,6 @@ describe('c-secure-call-embed', () => {
             await Promise.resolve();
 
             expect(postMessage).not.toHaveBeenCalled();
-        });
-
-        it('ignores a componentVersion message from an unrecognized origin', async () => {
-            const el = await createConnectedWidget({ mode: 'client' });
-
-            window.dispatchEvent(
-                new MessageEvent('message', {
-                    data: { type: 'componentVersion', version: '9.9.9' },
-                    origin: 'https://evil.example.com',
-                    source: window
-                })
-            );
-            await Promise.resolve();
-
-            const text = el.shadowRoot.querySelector('.version-info').textContent;
-            expect(text).not.toContain('9.9.9');
         });
 
         it('does not send config when agentEmail is not yet available', async () => {

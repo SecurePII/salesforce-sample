@@ -1,6 +1,6 @@
 ignores:
   files:
-    # Generated SecureCall library files, built from the pinned npm packages (see NOTICE).
+    # Generated SecureCall library files, built from the SecureCall npm packages by "npm run build".
     - "**/staticresources/SecureCallEmbedClientAPI.js"
     - "**/staticresources/SecureCallEmbed/dist/**"
 

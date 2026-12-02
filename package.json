@@ -9,15 +9,10 @@
   },
   "scripts": {
     "build": "node scripts/build-libraries.js",
-    "verify:libraries": "node scripts/build-libraries.js --check",
     "lint": "eslint '**/lwc/**/*.js'",
     "test": "sfdx-lwc-jest",
     "test:watch": "sfdx-lwc-jest --watch",
     "test:coverage": "sfdx-lwc-jest --coverage"
-  },
-  "dependencies": {
-    "@securecall/client-api": "1.1.0",
-    "@securecall/client-component": "1.4.0"
   },
   "devDependencies": {
     "@lwc/eslint-plugin-lwc": "3.5.0",

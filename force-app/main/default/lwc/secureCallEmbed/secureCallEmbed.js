@@ -61,17 +61,7 @@ export default class SecureCallEmbed extends LightningElement {
         return this.showTelephony && !this.activeCall;
     }
 
-    get telephonyApiVersion() {
-        return this.telephonyLibraryVersion;
-    }
-
-    get clientApiVersion() {
-        return this.clientComponentVersion;
-    }
-
     // Telephony state
-    clientComponentVersion = '';
-    telephonyLibraryVersion = '';
     desktopInitialised = false;
     connected = false;
     activeCall = false;
@@ -159,7 +149,6 @@ export default class SecureCallEmbed extends LightningElement {
             // that footer line can be removed from the build script and this will work without it.
             this.client_api = new globalThis.SecureCallClientAPI(this.apiLocation, this.clientName);
             this.client_api.debug = this.debugLoggingEnabled;
-            this.telephonyLibraryVersion = this.client_api.version;
             this.client_api.addEventListener('authentication', this._processAuthenticationEvent);
             this.client_api.addEventListener('configuration', this._processConfigurationEvent);
             this.client_api.addEventListener('telephony', this._processTelephonyEvent);
@@ -511,8 +500,6 @@ export default class SecureCallEmbed extends LightningElement {
             this.logger.debug(this.randomId, 'child app ready:', event.data.message);
             this.childReady = true;
             this.sendConfigurationToChild();
-        } else if (event.data?.type === 'componentVersion') {
-            this.clientComponentVersion = event.data.version;
         }
     }
 

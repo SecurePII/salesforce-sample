@@ -25,7 +25,7 @@ Lightning page
 
 - A Salesforce org with Service Cloud Voice, for the telephony bridge. The telephony bridge only works in a Lightning **console** app.
 - [Salesforce CLI](https://developer.salesforce.com/tools/salesforcecli) (`sf`).
-- Node.js 22 or later, only if you want to run the optional library check (see Development).
+- Node.js 22 or later, with npm. The SecureCall libraries are downloaded from npm and built into the static resources before you deploy.
 - Values issued by SecurePII, listed below.
 
 ## What you need from SecurePII
@@ -42,17 +42,22 @@ SecurePII will also confirm your agent setup. Agents sign in with the email addr
 
 ## Setup
 
-1. **Deploy to a sandbox first.** The sample contains only the component, its two static resources and the trusted sites it needs.
+1. **Get the SecureCall libraries.** The component needs two SecureCall libraries, which are not stored in this repository. Download the latest from npm and build them into the static resources:
+
+   ```
+   npm install --no-save @securecall/client-api @securecall/client-component
+   npm run build
+   ```
+
+2. **Deploy to a sandbox first.** The sample contains only the component, its two static resources and the trusted sites it needs. The deploy fails if you skipped step 1.
 
    ```
    sf project deploy start --source-dir force-app --target-org <your-sandbox>
    ```
 
-   The SecureCall library files are already committed, so there is no build step.
+3. **Check the CSP Trusted Sites.** The deploy creates four active trusted sites, one for each SecureCall endpoint: `SecureCallEmbed_Global`, `SecureCallEmbed_AU`, `SecureCallEmbed_UK` and `SecureCallEmbed_US`. Your API Location is one of these endpoints. In Setup, search for **CSP Trusted Sites** and confirm they are active. You can deactivate the ones you do not use.
 
-2. **Check the CSP Trusted Sites.** The deploy creates four active trusted sites, one for each SecureCall endpoint: `SecureCallEmbed_Global`, `SecureCallEmbed_AU`, `SecureCallEmbed_UK` and `SecureCallEmbed_US`. Your API Location is one of these endpoints. In Setup, search for **CSP Trusted Sites** and confirm they are active. You can deactivate the ones you do not use.
-
-3. **Add the component to a page** in Lightning App Builder. It appears as **SecureCall (Self-Managed)** (API name `secureCallEmbed`). It can be placed in three ways:
+4. **Add the component to a page** in Lightning App Builder. It appears as **SecureCall (Self-Managed)** (API name `secureCallEmbed`). It can be placed in three ways:
 
    | Placement | Notes |
    |---|---|
@@ -60,7 +65,7 @@ SecurePII will also confirm your agent setup. Agents sign in with the email addr
    | App page | |
    | Record page | |
 
-4. **Set the properties** (below), save and activate the page, then open the app as an agent.
+5. **Set the properties** (below), save and activate the page, then open the app as an agent.
 
 ## Properties
 
@@ -88,11 +93,11 @@ The status icon shows the state of the telephony bridge:
 | Disconnect | Not connected |
 | Error | Configuration error |
 
-Below the icon, the component shows the version of the telephony library and, once the payment UI has loaded, the version of the payment UI. Make a test call, secure it, and check that the payment UI appears.
+Make a test call, secure it, and check that the payment UI appears.
 
 ## Troubleshooting
 
-- **The payment UI is blank, or the browser console reports a blocked request.** A CSP Trusted Site is missing or inactive. Check step 2 of the setup.
+- **The payment UI is blank, or the browser console reports a blocked request.** A CSP Trusted Site is missing or inactive. Check step 3 of the setup.
 - **"Not connected", or a "sign-in failed" message.** Check the API Location and Organisation ID, and that SecurePII has confirmed the agent's setup. The component retries a few times before giving up.
 - **A message that the page's origin is not recognised.** Add the origin that hosts the page to Allowed Parent Origins.
 - **No status icon.** The telephony bridge needs `mode` set to `telephony` or `both`, in a console app with Service Cloud Voice.
@@ -111,15 +116,10 @@ Turn on Enable Debug Logging and check the browser console for more detail.
 
 To report a vulnerability, see [SECURITY.md](SECURITY.md).
 
-## Development
+## Updating the SecureCall libraries
 
-Optionally, check that the committed SecureCall library files match the npm versions pinned in `package.json`:
-
-```
-npm ci
-npm run verify:libraries
-```
+To pick up a newer release of the SecureCall libraries, run the two commands in step 1 of the setup again, then redeploy.
 
 ## Licence
 
-The sample code is licensed under the [MIT licence](LICENSE). The SecureCall library files are covered by [NOTICE](NOTICE).
+The sample code is licensed under the [MIT licence](LICENSE). The SecureCall libraries are not part of this repository. They are downloaded from npm and are covered by their own licence.

@@ -1,0 +1,31 @@
+{
+  "name": "salesforce-sample",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Sample Lightning Web Component embedding the SecureCall Client Component in Salesforce",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build-libraries.js",
+    "verify:libraries": "node scripts/build-libraries.js --check",
+    "lint": "eslint '**/lwc/**/*.js'",
+    "test": "sfdx-lwc-jest",
+    "test:watch": "sfdx-lwc-jest --watch",
+    "test:coverage": "sfdx-lwc-jest --coverage"
+  },
+  "dependencies": {
+    "@securecall/client-api": "1.1.0",
+    "@securecall/client-component": "1.4.0"
+  },
+  "devDependencies": {
+    "@lwc/eslint-plugin-lwc": "3.5.0",
+    "@salesforce/eslint-config-lwc": "4.1.2",
+    "@salesforce/sfdx-lwc-jest": "7.1.2",
+    "esbuild": "0.28.1",
+    "eslint": "9.39.4",
+    "jest": "29.7.0",
+    "prettier": "3.8.3"
+  }
+}

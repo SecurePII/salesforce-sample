@@ -1,4 +1,4 @@
-# SecureCall for Salesforce: embed sample
+# SecureCall (Self-Managed) for Salesforce
 
 A reference sample showing how to embed the SecureCall Client Component in a Salesforce Lightning page. It adds a secure payment capture to a Service Cloud Voice call, so card details are collected by SecureCall and never pass through your agents or your Salesforce org.
 

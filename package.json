@@ -2,7 +2,7 @@
   "name": "salesforce-sample",
   "private": true,
   "version": "1.0.0",
-  "description": "Sample Lightning Web Component embedding the SecureCall Client Component in Salesforce",
+  "description": "SecureCall (Self-Managed) Lightning Web Component for Salesforce",
   "license": "MIT",
   "engines": {
     "node": ">=22"

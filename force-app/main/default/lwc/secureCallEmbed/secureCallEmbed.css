@@ -1,0 +1,33 @@
+.version-info-telephony {
+    font-size: 0.7rem;
+    color: var(--lwc-colorTextWeak, #706e6b);
+    text-align: center;
+    padding: 2px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.state-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.state-label-idle     { color: #706e6b; }
+.state-label-active   { color: #0070d2; }
+.state-label-secured  { color: #04844b; }
+.state-label-warning  { color: #e07d00; }
+.state-label-error    { color: #c23934; }
+
+.iframe-container {
+    position: relative;
+}
+
+.version-info {
+    text-align: center;
+    font-size: 0.7rem;
+    color: var(--lwc-colorTextWeak, #706e6b);
+    padding: 2px 0;
+}

@@ -1,0 +1,39 @@
+<template>
+    <!-- Voice toolkit API — only when mode includes telephony -->
+    <template lwc:if={showTelephony}>
+        <lightning-service-cloud-voice-toolkit-api></lightning-service-cloud-voice-toolkit-api>
+    </template>
+
+    <!-- Telephony header strip -->
+    <template lwc:if={showTelephony}>
+        <div class="slds-utility-bar__item">
+            <lightning-button-icon
+                icon-name={currentIconName}
+                variant="bare"
+                size="small"
+                alternative-text={tooltipMessage}
+                title={tooltipMessage}
+                onclick={headerClicked}>
+            </lightning-button-icon>
+        </div>
+        <div class="version-info-telephony">
+            <span class={stateLabelClass}>{stateLabel}</span>
+            <span>Telephony library: v{telephonyApiVersion}</span>
+        </div>
+    </template>
+
+    <!-- SecureCall payment UI iframe — only when mode includes client -->
+    <template lwc:if={showClient}>
+        <div class="iframe-container">
+            <iframe
+                src={stencilUrl}
+                width="100%"
+                height="600"
+                title="SecureCall payment UI">
+            </iframe>
+            <div class="version-info">
+                <span>Payment UI: v{clientApiVersion}</span>
+            </div>
+        </div>
+    </template>
+</template>

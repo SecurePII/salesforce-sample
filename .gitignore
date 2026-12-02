@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Salesforce CLI local state
+.sf/
+.sfdx/
+.localdevserver/
+
+# Test output
+coverage/
+junit.xml
+
+# Logs and OS files
+*.log
+.DS_Store
+
+# Local environment and keys
+.env
+.env.*
+*.key
+*.pem

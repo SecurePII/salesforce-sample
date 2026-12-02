@@ -1,4 +1,4 @@
-.version-info-telephony {
+.state-info {
     font-size: 0.7rem;
     color: var(--lwc-colorTextWeak, #706e6b);
     text-align: center;
@@ -23,11 +23,4 @@
 
 .iframe-container {
     position: relative;
-}
-
-.version-info {
-    text-align: center;
-    font-size: 0.7rem;
-    color: var(--lwc-colorTextWeak, #706e6b);
-    padding: 2px 0;
 }

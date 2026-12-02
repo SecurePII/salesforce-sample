@@ -1,13 +1,13 @@
 'use strict';
 
-// Builds the SecureCall library files that are committed to this repository, from the exact
-// package versions pinned in package.json, so that no build step is needed to deploy the sample.
+// Builds the SecureCall library files that the sample needs and writes them into the static
+// resources folder. They are not committed to this repository: they come from the SecureCall npm
+// packages, which you install first.
 //
-//   node scripts/build-libraries.js          write the files
-//   node scripts/build-libraries.js --check  rebuild in memory and compare with the committed
-//                                            files; exits with 1 if they differ
+//   npm install --no-save @securecall/client-api @securecall/client-component
+//   npm run build
 //
-// Outputs:
+// Outputs (both git-ignored):
 //   SecureCallEmbedClientAPI.js    @securecall/client-api bundled as a browser global
 //   SecureCallEmbed/dist/          @securecall/client-component, without source maps
 //
@@ -72,8 +72,8 @@ function collectClientComponent(directory, prefix, files) {
     return files;
 }
 
-// Every expected output, keyed by its path relative to the repository root (with forward slashes).
-function expectedFiles() {
+// Every output file, keyed by its path relative to the repository root (with forward slashes).
+function buildFiles() {
     const files = new Map();
     files.set(path.relative(ROOT, CLIENT_API_TARGET).split(path.sep).join('/'), buildClientApi());
     const componentPrefix = path.relative(ROOT, CLIENT_COMPONENT_TARGET).split(path.sep).join('/');
@@ -83,20 +83,15 @@ function expectedFiles() {
     return files;
 }
 
-function listCommitted(directory, prefix, found) {
-    if (!fs.existsSync(directory)) return found;
-    for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
-        const name = path.posix.join(prefix, entry.name);
-        if (entry.isDirectory()) {
-            listCommitted(path.join(directory, entry.name), name, found);
-        } else {
-            found.add(name);
-        }
-    }
-    return found;
+function checkInstalled() {
+    if (fs.existsSync(CLIENT_API_SOURCE) && fs.existsSync(CLIENT_COMPONENT_SOURCE)) return;
+    console.error('The SecureCall npm packages are not installed. Run this first:');
+    console.error('  npm install --no-save @securecall/client-api @securecall/client-component');
+    process.exit(1);
 }
 
 function write(files) {
+    // Clear the old output first: the component's file names change between releases.
     fs.rmSync(path.dirname(CLIENT_COMPONENT_TARGET), { recursive: true, force: true });
     for (const [relative, contents] of files) {
         const target = path.join(ROOT, relative);
@@ -106,37 +101,9 @@ function write(files) {
     console.log(`Wrote ${files.size} files.`);
 }
 
-function check(files) {
-    const problems = [];
-    for (const [relative, contents] of files) {
-        const target = path.join(ROOT, relative);
-        if (!fs.existsSync(target)) {
-            problems.push(`missing: ${relative}`);
-        } else if (!fs.readFileSync(target).equals(contents)) {
-            problems.push(`differs: ${relative}`);
-        }
-    }
-    const componentPrefix = path.relative(ROOT, path.dirname(CLIENT_COMPONENT_TARGET)).split(path.sep).join('/');
-    for (const relative of listCommitted(path.dirname(CLIENT_COMPONENT_TARGET), componentPrefix, new Set())) {
-        if (!files.has(relative)) problems.push(`unexpected: ${relative}`);
-    }
-    if (problems.length) {
-        console.error('Committed library files do not match the pinned npm packages:');
-        problems.forEach((problem) => console.error(`  ${problem}`));
-        console.error('Run "npm run build" and commit the result.');
-        process.exitCode = 1;
-    } else {
-        console.log(`All ${files.size} library files match the pinned npm packages.`);
-    }
-}
-
 if (require.main === module) {
-    const files = expectedFiles();
-    if (process.argv.includes('--check')) {
-        check(files);
-    } else {
-        write(files);
-    }
+    checkInstalled();
+    write(buildFiles());
 }
 
 module.exports = { stripSourceMapComment };

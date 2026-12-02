@@ -1,0 +1,23 @@
+ignores:
+  files:
+    # Generated SecureCall library files, built from the SecureCall npm packages by "npm run build".
+    - "**/staticresources/SecureCallEmbedClientAPI.js"
+    - "**/staticresources/SecureCallEmbed/dist/**"
+
+rules:
+  eslint:
+    # The two inline eslint-disable comments in secureCallEmbed.js each explain why the timer
+    # they cover is safe: both timers are cleared in disconnectedCallback.
+    "@lwc/lwc-platform/no-inline-disable":
+      severity: 5
+    # app.js runs in the iframe page, not in the LWC engine, so the LWC restriction on
+    # document queries does not apply to it.
+    "@lwc/lwc/no-document-query":
+      severity: 5
+    # Jest tests run in jsdom, not the LWC engine. These two rules constrain LWC runtime code and
+    # do not apply to test-only patterns (setTimeout in flushPromises, calling .emit() on a
+    # mocked wire adapter). eslint.config.js turns them off for tests as well.
+    "@lwc/lwc/no-async-operation":
+      severity: 5
+    "@lwc/lwc/no-unexpected-wire-adapter-usages":
+      severity: 5

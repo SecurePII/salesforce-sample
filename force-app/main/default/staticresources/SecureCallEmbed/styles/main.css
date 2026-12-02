@@ -1,0 +1,30 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 20px;
+  background-color: #e3f2fd;
+}
+
+.securecall-container {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.logo-container {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.logo {
+  max-width: 300px;
+  height: auto;
+}
+
+securecall-client {
+  --theme-button-color: #00A0C6;
+  --theme-button-color-light: #00A0C6;
+  --theme-button-color-hover: rgba(0, 160, 198, 0.88);
+  --theme-button-color-hover-light: rgba(0, 160, 198, 0.88);
+  --theme-button-text-color: #FFFFFF;
+}

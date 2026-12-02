@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>64.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>SecureCall (Self-Managed)</masterLabel>
+    <capabilities>
+        <capability>lightning__ServiceCloudVoiceToolkitApi</capability>
+    </capabilities>
+    <targets>
+        <target>lightning__UtilityBar</target>
+        <target>lightning__AppPage</target>
+        <target>lightning__RecordPage</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__UtilityBar,lightning__AppPage,lightning__RecordPage">
+            <property name="mode" type="String" default="both" label="Display Mode"
+                description="telephony = icon and status only | client = payment UI only | both = icon, status and payment UI"
+                datasource="telephony,client,both"/>
+            <property name="apiLocation" type="String" required="true" label="API Location"/>
+            <property name="orgId" type="String" required="true" label="Organisation ID"/>
+            <property name="allowIconClick" type="Boolean" default="false" label="Allow Manual Secure Toggle"/>
+            <property
+                name="dialPrefix"
+                type="String"
+                label="Dial Prefix"
+                description="Optional prefix added to the number dialled to reach SecureCall. SecurePII supplies this value if one applies. A value sent by SecureCall at sign-in takes precedence over this setting. Leave blank if you were not given one."/>
+            <property
+                name="switchHint"
+                type="String"
+                label="Switch Hint"
+                description="Optional hint identifying your contact centre platform to SecureCall. Leave blank unless the README or SecurePII tells you to set it."/>
+            <property name="theme" type="String" default="light" label="Theme" datasource="light,dark"/>
+            <property
+                name="allowedParentOrigins"
+                type="String"
+                label="Allowed Parent Origins (advanced)"
+                description="Comma-separated list of extra origins allowed to host this page, for custom domains that the default Salesforce domain patterns do not recognise. Leave blank for standard orgs and sandboxes."/>
+            <property
+                name="debugLoggingEnabled"
+                type="Boolean"
+                default="false"
+                label="Enable Debug Logging"
+                description="Turns on verbose console logging for troubleshooting. Leave off in production — leaving it on has no security impact on its own, but makes it easier to accidentally paste a verbose console dump somewhere it shouldn't go."/>
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>
